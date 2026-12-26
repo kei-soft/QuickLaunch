@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <!-- ThemeMode는 .NET 10에서 아직 experimental -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="app.ico" />
+    <!-- 공용 테마: 복사하지 않고 링크 -->
+    <Page Include="..\_Shared\ZipRushTheme\ZipRushTheme.xaml" Link="ZipRushTheme.xaml" />
+    <Compile Include="..\_Shared\ZipRushTheme\ZipRushDark.cs" Link="ZipRushDark.cs" />
+  </ItemGroup>
+
+</Project>
